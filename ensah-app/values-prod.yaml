@@ -1,0 +1,11 @@
+# values-prod.yaml
+api:
+  replicas: 3
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits: { cpu: "1", memory: 512Mi }
+frontend:
+  replicas: 3
+postgres:
+  storage: 5Gi
+host: prod.ensah.local

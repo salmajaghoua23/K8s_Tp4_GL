@@ -1,0 +1,6 @@
+# values-dev.yaml
+api:
+  replicas: 1
+postgres:
+  storage: 1Gi
+host: dev.ensah.local

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>TP7 Kubernetes</title>
+</head>
+<body>
+  <h1>Application 3-tiers : TP 7</h1>
+  <button onclick="charger()">Appeler l'API</button>
+  <pre id="resultat">Chargement...</pre>
+  <script>
+    function charger() {
+      fetch('/api/visites')
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById('resultat').textContent =
+            'Pod : ' + d.pod + '\nVisites : ' + d.visites;
+        })
+        .catch(e => {
+          document.getElementById('resultat').textContent = 'Erreur : ' + e;
+        });
+    }
+    charger();
+  </script>
+</body>
+</html>
