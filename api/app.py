@@ -13,7 +13,7 @@ password=os.environ["POSTGRES_PASSWORD"])
 def health():
     return jsonify({
         "status": "OK",
-        "message": "API Kubernetes TP8 - Version 1"
+        "message": "API Kubernetes TP8 - Version 2"
     })
 @app.get("/api/visites") 
 def visites(): 
