@@ -1,12 +1,24 @@
 api:
-  image: { repository: ensah/api, tag: "1.0" }
+  image:
+    repository: ghcr.io/salmajaghoua23/ensah-api
+    tag: "initial"
+
   replicas: 1
+
   resources:
-    requests: { cpu: 100m, memory: 128Mi }
-    limits: { cpu: 500m, memory: 256Mi }
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
 frontend:
-  image: { repository: nginxinc/nginx-unprivileged, tag: "1.27-alpine" }
+  image:
+    repository: nginxinc/nginx-unprivileged
+    tag: "1.27-alpine"
   replicas: 1
+
 postgres:
   image: postgres:17
   storage: 1Gi

@@ -9,10 +9,12 @@ def db():
                            user=os.environ["POSTGRES_USER"], 
 password=os.environ["POSTGRES_PASSWORD"]) 
  
-@app.get("/api/health") 
-def health(): 
-    return "ok" 
- 
+@app.route("/api/health")
+def health():
+    return jsonify({
+        "status": "OK",
+        "message": "API Kubernetes TP8 - Version 1"
+    })
 @app.get("/api/visites") 
 def visites(): 
     with db() as c: 
